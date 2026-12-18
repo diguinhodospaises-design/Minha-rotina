@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#635bdb">
   <title>Minha Rotina</title>
   <style>
@@ -24,6 +24,179 @@ body.dark{--bg:#171824;--surface:#222434;--surface-2:#292b3d;--text:#f1f1f8;--mu
 @media(max-width:1100px){.sidebar{width:215px}.main-content{margin-left:215px;padding:0 25px 25px}.stats-grid{gap:9px}.stat-card{padding:14px}.dashboard-columns{grid-template-columns:1fr}.welcome-art{right:0}}
 @media(max-width:760px){.sidebar{display:none}.main-content{margin:0;padding:0 16px 95px}.topbar{height:76px;margin-bottom:18px}.topbar h1{font-size:19px}.top-actions{gap:8px}.clock{font-size:11px}.profile-chip{padding:4px}.profile-chip>span:last-child{display:none}.theme-toggle{width:34px;height:34px}.welcome-card{height:175px;padding:23px 21px}.welcome-card h2{font-size:24px}.welcome-card p{font-size:11px;max-width:220px}.welcome-art{right:-95px;opacity:.8}.section-heading{margin-top:23px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{min-height:119px;padding:13px}.stat-number{font-size:24px}.stat-foot{font-size:9px}.progress-panel{padding:15px}.dashboard-columns{gap:12px}.panel{padding:16px}.upcoming-panel{margin-top:12px}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;height:67px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;box-shadow:0 -5px 20px #2221}.mobile-nav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:53px}.mobile-nav button span{font-size:19px}.mobile-nav button small{font-size:8px}.mobile-nav button.active{color:var(--primary)}.floating-add{display:grid;place-items:center;position:fixed;right:18px;bottom:83px;width:49px;height:49px;border:0;border-radius:16px;background:var(--primary);color:white;font-size:26px;box-shadow:0 8px 20px #635bdb55;z-index:8}.page-intro{align-items:flex-start}.page-intro h2{font-size:20px}.primary-btn{padding:10px 12px;font-size:10px}.toolbar{flex-wrap:wrap}.search-box{flex-basis:100%;min-height:38px}.toolbar select{flex:1;max-width:none}.habits-grid{grid-template-columns:1fr}.calendar-layout,.charts-grid,.settings-grid{grid-template-columns:1fr}.calendar-layout{gap:12px}.calendar-panel{padding:14px}.day-cell{min-height:43px}.calendar-header{gap:6px}.calendar-header h3{font-size:12px}.selected-day-panel{min-height:150px}.analytics-stats{grid-template-columns:repeat(2,1fr)}.bar-chart{height:170px}.settings-panel{padding:17px}.footer{padding-top:20px}.toast{left:15px;right:15px;bottom:80px;text-align:center}}
 @media(max-width:390px){.main-content{padding-left:12px;padding-right:12px}.topbar h1{font-size:17px}.clock{display:none}.welcome-card{padding:20px 16px}.welcome-card h2{font-size:21px}.stat-card{padding:11px}.stat-number{font-size:22px}.stat-caption{font-size:7px}.form-row{gap:8px}.modal{padding:20px}.day-cell{min-height:38px}}
+
+
+
+/* Ajustes mobile-first: prioriza toque, leitura e uso com uma mão. */
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth }
+button,.nav-link,.day-cell,.habit-check{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font-size:16px}
+@media(max-width:760px){
+  body{font-size:14px;overflow-x:hidden}
+  .main-content{width:100%;max-width:none;margin:0;padding:0 14px calc(100px + env(safe-area-inset-bottom))}
+  .topbar{position:sticky;top:0;z-index:7;height:68px;margin:0 -14px 16px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar h1{font-size:18px;line-height:1.2}
+  .topbar .eyebrow{font-size:8px}
+  .top-actions{gap:7px}.clock{font-size:10px}.profile-chip{border:0;background:transparent;padding:3px}
+  .welcome-card{height:auto;min-height:164px;padding:21px 18px;border-radius:17px}
+  .welcome-copy{max-width:76%}.welcome-card h2{font-size:23px;line-height:1.2}.welcome-card p{line-height:1.5}.welcome-date{margin-top:11px}
+  .welcome-art{right:-115px;transform:scale(.88);transform-origin:center right}
+  .section-heading{gap:8px;align-items:center;margin:21px 0 12px}
+  .section-heading h2{font-size:15px}.section-heading p{font-size:10px;line-height:1.4}
+  .text-btn{white-space:nowrap;font-size:10px;padding:8px 2px}
+  .stats-grid{gap:9px}.stat-card{min-height:112px;border-radius:14px;padding:12px}
+  .stat-top{gap:5px}.stat-icon{width:30px;height:30px;border-radius:9px;font-size:15px}
+  .stat-number{font-size:23px;margin:7px 0 0}.stat-name{font-size:10px}.stat-foot{font-size:9px;margin-top:5px}
+  .progress-panel{margin-top:11px;padding:14px;border-radius:14px}.progress-info h3{font-size:12px}.progress-info p{font-size:9px}
+  .dashboard-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;margin-top:11px}
+  .panel{border-radius:15px;padding:14px}.panel-heading{gap:8px;margin-bottom:11px}.panel-heading h3{font-size:12px}
+  .task-row{gap:8px;padding:10px 8px}.task-row .priority{font-size:7px;padding:4px 6px}.row-actions{gap:0}.row-actions button{min-width:28px;min-height:30px}
+  .task-main strong{font-size:11px}.task-main small{font-size:9px}
+  .upcoming-panel{margin-top:11px}
+  .page-intro{margin:7px 0 17px;align-items:center}.page-intro h2{font-size:20px}
+  .primary-btn{min-height:40px;padding:10px 12px;border-radius:10px;white-space:nowrap}
+  .toolbar{gap:8px;margin-bottom:11px}.search-box{min-height:42px;border-radius:11px}.toolbar select{min-height:40px;border-radius:10px;font-size:12px;padding:8px}
+  .task-row.large{padding:12px 9px}.task-row.large .task-main{min-width:0}
+  .habit-summary{padding:17px;border-radius:15px}.habit-summary strong{font-size:27px}.circle-progress{width:68px;height:68px}
+  .habits-grid{grid-template-columns:minmax(0,1fr);gap:9px}.habit-card{border-radius:14px;padding:15px}.habit-card h3{font-size:13px}
+  .calendar-layout{grid-template-columns:minmax(0,1fr)}.calendar-panel{padding:12px}.calendar-grid{gap:3px}.day-cell{min-height:clamp(39px,10vw,49px);font-size:12px;border-radius:8px}.weekday-row span{font-size:9px}
+  .calendar-header{margin-bottom:13px}.calendar-header .icon-btn{width:34px;height:34px}.calendar-header h3{text-transform:capitalize}
+  .selected-day-panel{min-height:130px}
+  .charts-grid{grid-template-columns:minmax(0,1fr);gap:11px}.bar-chart{height:160px}
+  .settings-grid{grid-template-columns:minmax(0,1fr);gap:11px}.settings-panel{padding:16px}.setting-row{padding:13px 0}
+  .mobile-nav{height:calc(66px + env(safe-area-inset-bottom));padding:6px 5px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);background:color-mix(in srgb,var(--surface) 92%,transparent)}
+  .mobile-nav button{flex:1;min-width:0;gap:2px}.mobile-nav button span{font-size:20px}.mobile-nav button small{font-size:9px;font-weight:600}
+  .floating-add{right:15px;bottom:calc(78px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:15px}
+  .modal{max-height:calc(100dvh - 24px);overflow-y:auto;padding:19px;border-radius:17px}.modal form{gap:12px}.modal-heading h2{font-size:19px}.form-row{grid-template-columns:1fr 1fr;gap:9px}.modal-actions{position:sticky;bottom:-19px;background:var(--surface);padding:12px 0 2px}
+  .toast{bottom:calc(78px + env(safe-area-inset-bottom));font-size:12px}
+  .footer{font-size:9px;padding-bottom:5px}
+}
+@media(max-width:360px){
+  .main-content{padding-left:10px;padding-right:10px}.topbar{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+  .welcome-copy{max-width:82%}.welcome-card h2{font-size:21px}.welcome-art{opacity:.55}
+  .page-intro{align-items:flex-start}.page-intro .primary-btn{font-size:9px;padding:9px}
+  .stat-card{padding:10px}.stat-number{font-size:21px}.stat-caption{letter-spacing:.6px}
+  .form-row{grid-template-columns:1fr}.day-cell{min-height:36px}
+}
+/* Em telas maiores, mantém navegação lateral e aproveita o espaço horizontal. */
+@media(min-width:761px){
+  .main-content{max-width:1600px}
+  .mobile-nav,.floating-add{display:none!important}
+  .sidebar{box-shadow:4px 0 24px rgba(35,35,70,.025)}
+}
+
+
+
+/* Redesign mobile: interface com hierarquia visual e ergonomia de aplicativo Android. */
+:root{--app-ease:cubic-bezier(.2,.8,.2,1)}
+@media(max-width:760px){
+  body{font-size:15px;letter-spacing:-.1px}
+  .main-content{padding-left:16px;padding-right:16px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .topbar{height:76px;margin-left:-16px;margin-right:-16px;padding:0 17px;margin-bottom:18px;box-shadow:0 5px 18px rgba(0,0,0,.035)}
+  .topbar h1{font-size:21px;font-weight:800;letter-spacing:-.7px}
+  .topbar .eyebrow{font-size:9px;letter-spacing:1.5px}
+  .top-actions{gap:9px}.clock{font-size:11px;font-weight:700}
+  .icon-btn.theme-toggle{width:43px;height:43px;border-radius:15px;font-size:20px;background:var(--surface);box-shadow:0 3px 12px rgba(0,0,0,.07)}
+  .profile-chip{padding:3px;border:0;background:transparent}.avatar.small{width:38px;height:38px;font-size:13px}
+  .welcome-card{min-height:190px;padding:25px 21px;border-radius:22px;box-shadow:0 12px 28px rgba(99,91,219,.2)}
+  .welcome-tag{font-size:10px;letter-spacing:1.5px}.welcome-card h2{font-size:25px;line-height:1.18;margin:13px 0 7px;letter-spacing:-.9px}
+  .welcome-card p{font-size:13px;line-height:1.5;max-width:245px}.welcome-date{font-size:11px;margin-top:14px}
+  .welcome-art{right:-92px;opacity:.75;transform:scale(.95)}
+  .section-heading{margin:27px 0 15px;gap:10px}.section-heading h2{font-size:18px;letter-spacing:-.5px}.section-heading p{font-size:12px;line-height:1.45}
+  .text-btn{font-size:11px;font-weight:800;padding:9px 0}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .stat-card{min-height:145px;padding:15px;border-radius:18px;box-shadow:0 5px 18px rgba(0,0,0,.055)}
+  .stat-icon{width:39px;height:39px;border-radius:13px;font-size:19px}.stat-caption{font-size:9px;letter-spacing:1px}
+  .stat-number{font-size:29px;margin:10px 0 2px;letter-spacing:-1px}.stat-name{font-size:12px;line-height:1.35}.stat-foot{font-size:10px;margin-top:8px;line-height:1.35}
+  .progress-panel{margin-top:13px;padding:17px;border-radius:18px}.progress-info h3{font-size:15px}.progress-info p{font-size:11px}.progress-info>strong{font-size:22px}.progress-track{height:10px;margin-top:16px}
+  .dashboard-columns{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:13px}.panel{padding:17px;border-radius:18px}.panel-heading{margin-bottom:13px}.panel-heading h3{font-size:15px}.panel-heading p{font-size:11px;line-height:1.45}
+  .task-list,.habit-list,.event-list{gap:10px}.task-row{padding:13px 11px;gap:11px;border-radius:14px}.check-btn{width:25px;height:25px;border-radius:8px}.task-main strong{font-size:13px}.task-main small{font-size:10px;line-height:1.4}.priority{font-size:9px;padding:5px 8px}.row-actions button{min-width:36px;min-height:36px;font-size:16px}
+  .habit-mini{padding:11px 2px;gap:12px}.habit-emoji{width:39px;height:39px;border-radius:13px}.habit-mini strong{font-size:13px}.habit-mini small{font-size:10px}.habit-check{width:36px;height:36px;border-radius:12px;font-size:16px}
+  .page-intro{margin:8px 0 19px;align-items:center}.page-intro h2{font-size:23px}.page-intro p{font-size:12px}.primary-btn{min-height:45px;padding:11px 14px;border-radius:13px;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(99,91,219,.2)}
+  .toolbar{gap:9px;margin-bottom:14px}.search-box{min-height:48px;padding:0 14px;border-radius:14px}.search-box input{font-size:14px}.toolbar select{min-height:45px;font-size:13px;padding:9px 12px;border-radius:12px}
+  .task-row.large{padding:15px 12px;border-radius:15px}.task-row.large .task-main strong{font-size:14px}.task-row.large .task-main small{font-size:11px}
+  .habit-summary{padding:20px;border-radius:19px}.muted{font-size:10px}.habit-summary strong{font-size:32px}.habit-summary p{font-size:12px;line-height:1.5}.circle-progress{width:82px;height:82px}
+  .habits-grid{grid-template-columns:minmax(0,1fr);gap:12px}.habit-card{padding:18px;border-radius:18px}.habit-card h3{font-size:16px}.habit-card p{font-size:11px}.streak{font-size:11px}
+  .calendar-panel{padding:14px}.calendar-header h3{font-size:15px}.calendar-header .icon-btn{width:40px;height:40px;border-radius:12px}.today-btn{min-height:38px;padding:0 12px}.calendar-grid{gap:5px}.weekday-row span{font-size:10px}.day-cell{min-height:clamp(43px,11vw,52px);font-size:13px;border-radius:11px}.selected-day-panel{min-height:145px}
+  .charts-grid{gap:13px}.bar-chart{height:180px}.analytics-stats .stat-card{min-height:125px}
+  .settings-grid{gap:13px}.settings-panel{padding:19px}.setting-row{padding:16px 0}.setting-row strong{font-size:13px}.setting-row small{font-size:11px;line-height:1.4}.subtle-btn,.danger-btn{min-height:40px;padding:9px 13px;font-size:11px;border-radius:11px}.switch{width:48px;height:28px}.switch span{width:22px;height:22px}.switch[aria-checked=true] span{transform:translateX(20px)}.color-dot{width:26px;height:26px}
+  .mobile-nav{height:calc(76px + env(safe-area-inset-bottom));padding:8px 7px calc(8px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.13);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .mobile-nav button{gap:4px;border-radius:13px;min-height:55px;transition:background .2s var(--app-ease),color .2s var(--app-ease)}
+  .mobile-nav button span{font-size:23px;line-height:1.1}.mobile-nav button small{font-size:10px;font-weight:700;letter-spacing:-.1px}
+  .mobile-nav button.active{background:var(--primary-soft);color:var(--primary)}
+  .floating-add{right:17px;bottom:calc(91px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;font-size:31px;box-shadow:0 9px 24px rgba(99,91,219,.4);border:3px solid var(--bg)}
+  .modal{width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding:23px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 45px rgba(0,0,0,.2)}
+  .modal::backdrop{background:rgba(10,10,20,.58);backdrop-filter:blur(4px)}.modal-heading h2{font-size:22px}.modal label{font-size:12px;gap:8px}.modal input,.modal textarea,.modal select{font-size:16px;min-height:48px;padding:12px;border-radius:12px}.modal textarea{min-height:90px}.form-row{gap:10px}.modal-actions{gap:9px;padding-top:13px}.modal-actions button{min-height:46px;flex:1}
+  .toast{left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));font-size:13px;padding:14px 17px;border-radius:14px}
+  .footer{font-size:10px;padding:24px 0 5px}
+}
+@media(max-width:390px){
+  .main-content{padding-left:13px;padding-right:13px}.topbar{margin-left:-13px;margin-right:-13px;padding:0 14px}
+  .welcome-card{min-height:180px;padding:22px 17px}.welcome-card h2{font-size:23px}.welcome-copy{max-width:82%}
+  .stat-card{min-height:137px;padding:12px}.stat-number{font-size:27px}.stat-caption{font-size:8px}
+  .mobile-nav button small{font-size:9px}.form-row{grid-template-columns:1fr}
+}
+@media(min-width:761px){
+  .main-content{padding-left:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
+  .welcome-card{min-height:205px}.stat-card{transition:transform .22s ease,box-shadow .22s ease}.stat-card:hover,.panel:hover{box-shadow:0 12px 32px rgba(39,39,76,.09)}
+  .primary-btn,.icon-btn,.nav-link{transition:all .2s ease}
+}
+
+
+/* Usabilidade mobile: sem adicionar ou alterar animações */
+@media(max-width:760px){
+  /* Menu inferior: acesso direto às seis áreas, com alvos de toque consistentes. */
+  .mobile-nav{height:calc(72px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));justify-content:space-evenly}
+  .mobile-nav button{flex:1 1 0;min-width:0;min-height:52px;padding:4px 1px;gap:3px}
+  .mobile-nav button span{font-size:20px;line-height:1.15}
+  .mobile-nav button small{font-size:9px;line-height:1.15;white-space:nowrap}
+  .main-content{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .topbar{padding-top:env(safe-area-inset-top);height:calc(72px + env(safe-area-inset-top))}
+  /* Cabeçalhos e ações: em aparelhos estreitos o botão desce para uma linha própria. */
+  .page-intro{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .page-intro>div{min-width:0;flex:1 1 180px}
+  .page-intro>.primary-btn{flex:0 0 auto}
+  /* Busca fica em linha própria; filtros dividem o espaço sem estourar a tela. */
+  .toolbar{display:flex;flex-wrap:wrap;min-width:0}
+  .toolbar .search-box{flex:1 1 100%;min-width:0}
+  .toolbar select{flex:1 1 calc(50% - 6px);width:calc(50% - 6px);max-width:none;min-width:0}
+  /* Campos de formulários ficam em coluna para evitar inputs apertados. */
+  .form-row{grid-template-columns:minmax(0,1fr)}
+  .modal-actions{position:sticky;bottom:0;background:var(--surface);padding:10px 0 calc(8px + env(safe-area-inset-bottom));z-index:1}
+  .modal-actions button{min-height:44px}
+  /* Tarefas: prioridade na linha de baixo, com título e ações sempre legíveis. */
+  .task-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:9px;row-gap:4px;align-items:center}
+  .task-row>.check-btn{grid-column:1;grid-row:1 / span 2}
+  .task-row>.task-main{grid-column:2;grid-row:1;min-width:0}
+  .task-row>.priority{grid-column:2;grid-row:2;justify-self:start}
+  .task-row>.row-actions{grid-column:3;grid-row:1 / span 2;align-self:center}
+  .task-row.large{padding:12px 10px}
+  .task-row .row-actions button{min-width:40px;min-height:40px}
+  /* Calendário: dias clicáveis e controles sem apertar os nomes do mês. */
+  .calendar-grid{gap:2px}
+  .day-cell{min-height:clamp(40px,11vw,48px);padding:0;font-size:12px}
+  .calendar-header{display:grid;grid-template-columns:40px minmax(0,1fr) 40px auto;gap:5px}
+  .calendar-header h3{min-width:0;font-size:13px;overflow-wrap:anywhere}
+  .calendar-header .icon-btn{width:40px;height:40px}
+  .today-btn{min-height:40px;padding:0 9px}
+  .calendar-legend{gap:12px;flex-wrap:wrap}
+  /* Não deixar avatar ou relógio comprimirem o título no cabeçalho fixo. */
+  .topbar>div:first-child{min-width:0}
+  .top-actions{flex-shrink:0}
+}
+@media(max-width:390px){
+  .main-content{padding-left:12px;padding-right:12px}
+  .topbar{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .page-intro{align-items:stretch}
+  .page-intro>div{flex-basis:100%}
+  .page-intro>.primary-btn{width:100%;justify-content:center}
+  .toolbar select{font-size:11px;padding-left:7px;padding-right:7px}
+  .mobile-nav button small{font-size:8px}
+  .task-row{grid-template-columns:27px minmax(0,1fr) auto;column-gap:7px}
+  .calendar-header{grid-template-columns:36px minmax(0,1fr) 36px auto;gap:3px}
+  .calendar-header .icon-btn{width:36px;height:36px}
+  .today-btn{padding:0 7px;font-size:9px}
+}
 
   </style>
 </head>
@@ -100,13 +273,13 @@ body.dark{--bg:#171824;--surface:#222434;--surface-2:#292b3d;--text:#f1f1f8;--mu
       <section class="page" id="page-perfil">
         <div class="section-heading page-intro"><div><h2>Perfil e ajustes</h2><p>Deixe o Minha Rotina com a sua cara.</p></div></div>
         <div class="settings-grid"><section class="panel settings-panel"><div class="panel-heading"><div><h3>Seu perfil</h3><p>Informações para personalizar sua experiência.</p></div></div><form id="profileForm" class="form-stack"><div class="profile-photo-row"><div class="avatar profile-avatar" id="profileAvatar">M</div><label class="upload-btn">Alterar foto<input type="file" id="avatarInput" accept="image/*" hidden></label><button type="button" class="subtle-btn" id="removeAvatar">Remover</button></div><label>Nome de exibição<input id="displayName" maxlength="40" placeholder="Como devemos chamar você?"></label><button class="primary-btn" type="submit">Salvar perfil</button></form></section>
-        <section class="panel settings-panel"><div class="panel-heading"><div><h3>Aparência</h3><p>Escolha como o aplicativo será exibido.</p></div></div><div class="setting-row"><div><strong>Tema escuro</strong><small>Reduz o brilho da tela.</small></div><button class="switch" id="themeSwitch" role="switch" aria-checked="false"><span></span></button></div><div class="setting-row"><div><strong>Cor de destaque</strong><small>Personalize os detalhes do aplicativo.</small></div><div class="color-options"><button class="color-dot selected" data-color="#635bdb" style="--swatch:#635bdb" aria-label="Roxo"></button><button class="color-dot" data-color="#2879d0" style="--swatch:#2879d0" aria-label="Azul"></button><button class="color-dot" data-color="#159b83" style="--swatch:#159b83" aria-label="Verde"></button><button class="color-dot" data-color="#d36b91" style="--swatch:#d36b91" aria-label="Rosa"></button></div></div><div class="setting-row"><div><strong>Exportar meus dados</strong><small>Baixe uma cópia dos seus registros.</small></div><button class="subtle-btn" id="exportData">Exportar</button></div><div class="setting-row"><div><strong>Apagar todos os dados</strong><small>Esta ação não pode ser desfeita.</small></div><button class="danger-btn" id="clearData">Apagar</button></div></section></div>
+        <section class="panel settings-panel"><div class="panel-heading"><div><h3>Aparência</h3><p>Escolha como o aplicativo será exibido.</p></div></div><div class="setting-row"><div><strong>Tema escuro</strong><small>Reduz o brilho da tela.</small></div><button class="switch" id="themeSwitch" role="switch" aria-checked="false"><span></span></button></div><div class="setting-row"><div><strong>Cor de destaque</strong><small>Personalize os detalhes do aplicativo.</small></div><div class="color-options"><button class="color-dot selected" data-color="#635bdb" style="--swatch:#635bdb" aria-label="Roxo"></button><button class="color-dot" data-color="#2879d0" style="--swatch:#2879d0" aria-label="Azul"></button><button class="color-dot" data-color="#159b83" style="--swatch:#159b83" aria-label="Verde"></button><button class="color-dot" data-color="#d36b91" style="--swatch:#d36b91" aria-label="Rosa"></button></div></div><div class="setting-row"><div><strong>Exportar meus dados</strong><small>Baixe uma cópia dos seus registros.</small></div><button class="subtle-btn" id="exportData">Exportar</button></div><div class="setting-row"><div><strong>Importar meus dados</strong><small>Restaure um arquivo JSON exportado pelo Minha Rotina. Os dados atuais serão substituídos.</small></div><div><button class="subtle-btn" id="importDataBtn" type="button">Importar</button><input id="importDataFile" type="file" accept=".json,application/json" hidden></div></div><div class="setting-row"><div><strong>Apagar todos os dados</strong><small>Esta ação não pode ser desfeita.</small></div><button class="danger-btn" id="clearData">Apagar</button></div></section></div>
       </section>
       <footer class="footer">Feito para deixar seus dias mais leves. <span>✦ Minha Rotina</span></footer>
     </main>
   </div>
 
-  <nav class="mobile-nav" aria-label="Menu inferior"><button class="active" data-page="inicio"><span>⌂</span><small>Início</small></button><button data-page="tarefas"><span>☑</span><small>Tarefas</small></button><button data-page="habitos"><span>◷</span><small>Hábitos</small></button><button data-page="calendario"><span>▦</span><small>Agenda</small></button><button data-page="perfil"><span>⚙</span><small>Ajustes</small></button></nav>
+  <nav class="mobile-nav" aria-label="Menu inferior"><button class="active" data-page="inicio"><span>⌂</span><small>Início</small></button><button data-page="tarefas"><span>☑</span><small>Tarefas</small></button><button data-page="habitos"><span>◷</span><small>Hábitos</small></button><button data-page="calendario"><span>▦</span><small>Agenda</small></button><button data-page="estatisticas"><span>▥</span><small>Dados</small></button><button data-page="perfil"><span>⚙</span><small>Ajustes</small></button></nav>
   <button class="floating-add" id="floatingAdd" aria-label="Adicionar tarefa">＋</button>
 
   <dialog id="taskDialog" class="modal"><form id="taskForm" method="dialog"><div class="modal-heading"><div><span class="eyebrow">ORGANIZE SEU DIA</span><h2 id="taskDialogTitle">Nova tarefa</h2></div><button type="button" class="close-btn" data-close="taskDialog">×</button></div><input type="hidden" id="taskId"><label>Nome da tarefa *<input id="taskTitle" required maxlength="90" placeholder="Ex.: Preparar apresentação"></label><label>Descrição<textarea id="taskDescription" rows="3" maxlength="400" placeholder="Detalhes (opcional)"></textarea></label><div class="form-row"><label>Data *<input id="taskDate" type="date" required></label><label>Horário<input id="taskTime" type="time"></label></div><div class="form-row"><label>Prioridade<select id="taskPriority"><option value="medium">Média</option><option value="high">Alta</option><option value="low">Baixa</option></select></label><label>Categoria<select id="taskCategory"><option>Trabalho</option><option>Pessoal</option><option>Estudos</option><option>Saúde</option><option>Outros</option></select></label></div><div class="modal-actions"><button type="button" class="subtle-btn" data-close="taskDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar tarefa</button></div></form></dialog>
@@ -172,6 +345,8 @@ body.dark{--bg:#171824;--surface:#222434;--surface-2:#292b3d;--text:#f1f1f8;--mu
   $('#avatarInput').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){notify('Selecione um arquivo de imagem.');return;}if(file.size>1.5*1024*1024){notify('A imagem deve ter até 1,5 MB.');return;}const reader=new FileReader();reader.onload=()=>{state.settings.avatar=reader.result;save();applySettings();notify('Foto atualizada!');};reader.readAsDataURL(file);e.target.value='';});
   $('#removeAvatar').addEventListener('click',()=>{state.settings.avatar='';save();applySettings();notify('Foto removida.');});
   $('#exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`minha-rotina-backup-${todayISO()}.json`;a.click();URL.revokeObjectURL(url);notify('Backup preparado para download.');});
+  $('#importDataBtn').addEventListener('click',()=>$('#importDataFile').click());
+  $('#importDataFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;e.target.value='';if(file.size>10*1024*1024){notify('O arquivo é grande demais. Escolha um JSON de até 10 MB.');return;}try{const data=JSON.parse(await file.text());const validDate=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x+'T00:00:00'));const validItems=(arr,check)=>Array.isArray(arr)&&arr.length<=10000&&arr.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&check(x));if(!data||typeof data!=='object'||!validItems(data.tasks,x=>typeof x.id==='string'&&typeof x.title==='string'&&validDate(x.date)&&typeof x.done==='boolean')||!validItems(data.habits,x=>typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.completions||[]))||!validItems(data.events,x=>typeof x.id==='string'&&typeof x.title==='string'&&validDate(x.date))||!data.settings||typeof data.settings!=='object'){throw new Error('invalid');}const imported={tasks:data.tasks,habits:data.habits,events:data.events,settings:{name:typeof data.settings.name==='string'?data.settings.name:'',avatar:typeof data.settings.avatar==='string'?data.settings.avatar:'',theme:data.settings.theme==='dark'?'dark':'light',color:['#635bdb','#2879d0','#159b83','#d36b91'].includes(data.settings.color)?data.settings.color:'#635bdb'}};if(!confirm('Importar este backup vai substituir tarefas, hábitos, compromissos e configurações atuais neste navegador. Quer continuar?'))return;state=imported;save();refresh();setPage('inicio');notify('Backup importado com sucesso!');}catch(err){notify('Não foi possível importar. Selecione um backup JSON válido do Minha Rotina.');}});
   $('#clearData').addEventListener('click',()=>{if(!confirm('Isso apagará tarefas, hábitos, compromissos e configurações salvos neste navegador. Deseja continuar?'))return;state=structuredClone(initial);save();refresh();setPage('inicio');notify('Seus dados locais foram apagados.');});
   $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
   refresh();setPage('inicio');setInterval(updateClock,1000);
